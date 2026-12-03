@@ -3,340 +3,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bingo Designated Seats - Printable</title>
+<title>Bingo Seating Sheet — Specific Sets</title>
 <style>
-  :root {
-    --primary-blue: #1b365d;
-    --accent-gold: #f4b41a;
-    --walkway-bg: #e2e8f0;
-    --seat-bg: #ffffff;
-    --seat-border: #1e3a8a;
-    --table-bg: #eff6ff;
-  }
-
   * {
     box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    font-family: Arial, Helvetica, sans-serif;
   }
 
   body {
-    background-color: #f1f5f9;
     margin: 0;
     padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    background: #ffffff;
+    color: #111111;
   }
 
-  /* Control Bar - Hidden when printing */
-  .controls {
-    background: white;
-    padding: 12px 18px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    margin-bottom: 16px;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    justify-content: center;
-    max-width: 1100px;
-    width: 100%;
-  }
-
-  .controls span {
-    font-size: 14px;
-    color: #334155;
-  }
-
-  button {
-    background-color: var(--primary-blue);
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-    transition: background 0.2s;
-  }
-
-  button:hover {
-    background-color: #2c5282;
-  }
-
-  .chart-wrapper {
-    width: 100%;
-    max-width: 1100px;
-    overflow-x: auto;
-  }
-
-  /* Main Printable Chart */
-  .chart-container {
-    background: white;
-    min-width: 960px;
-    padding: 16px 18px;
-    border: 3px solid var(--primary-blue);
-    border-radius: 10px;
-  }
-
-  .header {
-    text-align: center;
-    background: var(--primary-blue);
-    color: white;
+  .toolbar {
+    max-width: 11in;
+    margin: 0 auto 14px auto;
     padding: 8px 12px;
-    border-radius: 6px;
-    margin-bottom: 12px;
+    border: 1px solid #cccccc;
+    background: #f8f8f8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
 
-  .header h1 {
+  .toolbar button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    background: #111111;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 11in;
+    margin: 0 auto;
+    border: 2px solid #111111;
+    padding: 10px 12px;
+  }
+
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #111111;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  .sheet-header h1 {
     margin: 0;
-    font-size: 24px;
-    letter-spacing: 2px;
-    color: var(--accent-gold);
+    font-size: 20px;
+    letter-spacing: 1px;
   }
 
-  .header p {
-    margin: 2px 0 0;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
+  .sheet-header .meta {
+    font-size: 13px;
   }
 
-  /* Room Layout with Side Stage & Side Kitchen */
-  .room-layout {
+  .floor-grid {
     display: grid;
-    grid-template-columns: 48px 1fr 68px 1fr 48px;
-    gap: 10px;
+    grid-template-columns: 34px 1fr 48px 1fr 34px;
+    gap: 8px;
     align-items: stretch;
   }
 
-  /* Vertical Stage & Kitchen Banners */
-  .side-landmark {
-    background: #fef3c7;
-    border: 2.5px dashed #d97706;
-    border-radius: 6px;
+  .wall-label {
+    border: 1.5px solid #111111;
+    background: #f3f4f6;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-weight: 800;
-    font-size: 16px;
-    color: #92400e;
-    letter-spacing: 3px;
-    padding: 8px 4px;
-    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 6px 2px;
   }
 
-  .side-landmark.kitchen {
+  .wall-label.kitchen {
     transform: none;
   }
 
-  .tables-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px 8px;
-  }
-
-  /* Center Walkway */
-  .walkway {
-    background: var(--walkway-bg);
-    border: 2px solid #94a3b8;
-    border-radius: 6px;
+  .walkway-col {
+    border: 1.5px dashed #4b5563;
+    background: #f9fafb;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 28px 4px;
-    font-weight: 800;
-    color: #334155;
+    padding: 18px 2px;
+    font-size: 11px;
+    font-weight: bold;
     text-align: center;
-    font-size: 13px;
     letter-spacing: 1px;
   }
 
-  .arrow {
-    font-size: 24px;
-    line-height: 1;
+  .side-tables {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 6px;
   }
 
-  /* Individual Table + Writing Seats */
-  .table-unit {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .table-box {
+    border: 1.5px solid #111111;
+    padding: 3px;
     break-inside: avoid;
   }
 
-  .seats-row {
+  .seats-top,
+  .seats-bottom {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
+    gap: 3px;
   }
 
-  .seat {
-    background: var(--seat-bg);
-    border: 1.5px solid var(--seat-border);
-    border-radius: 5px;
-    min-height: 44px;
-    padding: 4px;
-  }
-
-  .table-center {
-    background: var(--table-bg);
-    border: 2px solid var(--primary-blue);
-    border-radius: 5px;
-    padding: 5px 4px;
+  .seat-slot {
+    border: 1px solid #6b7280;
+    height: 36px;
+    padding: 2px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--primary-blue);
-    letter-spacing: 0.5px;
+    line-height: 1.1;
+    word-break: break-word;
+    position: relative;
   }
 
-  /* Print Formatting */
+  .seat-name {
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .seat-tag {
+    font-size: 9px;
+    color: #4b5563;
+    margin-top: 1px;
+  }
+
+  .seat-slot.blank::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 6px;
+    border-bottom: 1px dotted #9ca3af;
+  }
+
+  .table-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e5e7eb;
+    border-top: 1px solid #111111;
+    border-bottom: 1px solid #111111;
+    margin: 3px 0;
+    padding: 2px 0;
+  }
+
   @media print {
     body {
-      background: white;
       padding: 0;
-      margin: 0;
     }
 
-    .controls {
-      display: none !important;
+    .toolbar {
+      display: none;
     }
 
-    .chart-wrapper {
-      max-width: 100%;
-      overflow: visible;
+    .sheet {
+      border: 1.5px solid #111111;
+      padding: 6px 8px;
     }
 
-    .chart-container {
-      min-width: 0;
-      width: 100%;
-      border: 2.5px solid var(--primary-blue);
-      border-radius: 6px;
-      padding: 10px 12px;
-    }
-
-    .header {
-      padding: 6px 10px;
-      margin-bottom: 8px;
-    }
-
-    .header h1 {
-      font-size: 20px;
-    }
-
-    .room-layout {
-      grid-template-columns: 40px 1fr 56px 1fr 40px;
-      gap: 8px;
-    }
-
-    .side-landmark {
-      font-size: 14px;
-      letter-spacing: 2px;
-    }
-
-    .tables-grid {
-      gap: 8px 6px;
-    }
-
-    .seat {
-      min-height: 42px;
-      border-width: 1.25px;
-    }
-
-    .table-center {
-      padding: 4px;
-      font-size: 12px;
+    .seat-slot {
+      height: 34px;
     }
 
     @page {
       size: landscape;
-      margin: 0.3in;
+      margin: 0.25in;
     }
   }
 </style>
 </head>
 <body>
 
-  <!-- Print Toolbar -->
-  <div class="controls">
-    <span>Printable seating chart ready — click Print and select <strong>Landscape</strong> if prompted.</span>
-    <button onclick="window.print()">🖨️ Print Chart</button>
+  <div class="toolbar">
+    <span><strong>Print Ready:</strong> Click Print and choose <strong>Landscape</strong>.</span>
+    <button type="button" onclick="window.print()">Print Sheet</button>
   </div>
 
-  <!-- Printable Chart -->
-  <div class="chart-wrapper">
-    <div class="chart-container">
-      <div class="header">
-        <h1>BINGO</h1>
-        <p>DESIGNATED SEATS</p>
+  <div class="sheet">
+    <div class="sheet-header">
+      <h1>BINGO — DESIGNATED SEATS</h1>
+      <div class="meta">Date: ______________________ &nbsp;&nbsp; Event: ______________________</div>
+    </div>
+
+    <div class="floor-grid">
+      <div class="wall-label">STAGE</div>
+      <div class="side-tables" id="left-tables"></div>
+      <div class="walkway-col">
+        <span>↑</span>
+        <span>WALK<br>WAY</span>
+        <span>↓</span>
       </div>
-
-      <div class="room-layout">
-        <!-- LEFT WALL: STAGE -->
-        <div class="side-landmark">STAGE</div>
-
-        <!-- LEFT TABLES -->
-        <div class="tables-grid" id="left-tables"></div>
-
-        <!-- CENTER WALKWAY -->
-        <div class="walkway">
-          <div class="arrow">↑</div>
-          <div>WALK<br>WAY</div>
-          <div class="arrow">↓</div>
-        </div>
-
-        <!-- RIGHT TABLES -->
-        <div class="tables-grid" id="right-tables"></div>
-
-        <!-- RIGHT WALL: KITCHEN -->
-        <div class="side-landmark kitchen">KITCHEN</div>
-      </div>
+      <div class="side-tables" id="right-tables"></div>
+      <div class="wall-label kitchen">KITCHEN</div>
     </div>
   </div>
 
 <script>
-  const tableNumbers = {
-    left: [
-      "Table 7", "Table 8", "Table 9",
-      "Table 4", "Table 5", "Table 6",
-      "Table 1", "Table 2", "Table 3"
-    ],
-    right: [
-      "Table 16", "Table 17", "Table 18",
-      "Table 13", "Table 14", "Table 15",
-      "Table 10", "Table 11", "Table 12"
-    ]
+  // Define exact sets here:
+  // table: 1 to 18
+  // seat:  1, 2, 3 (top row left-to-right) | 4, 5, 6 (bottom row left-to-right)
+  // name:  person's name (leave "" for blank)
+  // tag:   optional short set/group label (e.g., "Set A", "VIP", "Host")
+  const assignedSets = [
+    { table: 1, seat: 1, name: "Houser", tag: "Set 1" },
+    { table: 1, seat: 2, name: "Houser", tag: "Set 1" },
+    { table: 1, seat: 3, name: "Houser", tag: "Set 1" },
+    { table: 1, seat: 4, name: "Houser", tag: "Set 1" },
+    { table: 1, seat: 5, name: "Houser", tag: "Set 1" },
+    { table: 1, seat: 6, name: "Houser", tag: "Set 1" },  
+    { table: 4, seat: 4, name: "Debbie", tag: "Set 2" },
+    { table: 12, seat: 6, name: "Bobby", tag: "Set 3" }
+  ];
+
+  const tableLayout = {
+    left: [7, 8, 9, 4, 5, 6, 1, 2, 3],
+    right: [16, 17, 18, 13, 14, 15, 10, 11, 12]
   };
 
-  function createTableHTML(tableLabel) {
+  const seatLookup = {};
+  assignedSets.forEach(item => {
+    seatLookup[`${item.table}-${item.seat}`] = {
+      name: (item.name || "").trim(),
+      tag: (item.tag || "").trim()
+    };
+  });
+
+  function renderSeat(tableNum, seatNum) {
+    const entry = seatLookup[`${tableNum}-${seatNum}`] || { name: "", tag: "" };
+    const hasContent = Boolean(entry.name || entry.tag);
+    const blankClass = hasContent ? "" : " blank";
+    const nameHtml = entry.name ? `<span class="seat-name">${entry.name}</span>` : "";
+    const tagHtml = entry.tag ? `<span class="seat-tag">${entry.tag}</span>` : "";
+    return `<div class="seat-slot${blankClass}">${nameHtml}${tagHtml}</div>`;
+  }
+
+  function renderTable(tableNum) {
     return `
-      <div class="table-unit">
-        <div class="seats-row">
-          <div class="seat"></div>
-          <div class="seat"></div>
-          <div class="seat"></div>
+      <div class="table-box">
+        <div class="seats-top">
+          ${renderSeat(tableNum, 1)}
+          ${renderSeat(tableNum, 2)}
+          ${renderSeat(tableNum, 3)}
         </div>
-        <div class="table-center">${tableLabel}</div>
-        <div class="seats-row">
-          <div class="seat"></div>
-          <div class="seat"></div>
-          <div class="seat"></div>
+        <div class="table-label">Table ${tableNum}</div>
+        <div class="seats-bottom">
+          ${renderSeat(tableNum, 4)}
+          ${renderSeat(tableNum, 5)}
+          ${renderSeat(tableNum, 6)}
         </div>
       </div>
     `;
   }
 
-  document.getElementById('left-tables').innerHTML =
-    tableNumbers.left.map(createTableHTML).join('');
+  document.getElementById("left-tables").innerHTML =
+    tableLayout.left.map(renderTable).join("");
 
-  document.getElementById('right-tables').innerHTML =
-    tableNumbers.right.map(createTableHTML).join('');
+  document.getElementById("right-tables").innerHTML =
+    tableLayout.right.map(renderTable).join("");
 </script>
+
 </body>
 </html>
