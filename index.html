@@ -128,27 +128,29 @@
 
   .seat-slot {
     border: 1px solid #6b7280;
-    height: 40px;
-    padding: 2px 3px;
+    min-height: 40px;
+    padding: 2px 2px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    line-height: 1.15;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: none;
+    line-height: 1.1;
+    overflow: hidden;
     position: relative;
   }
 
   .seat-name {
-    font-size: 11.5px;
+    font-size: clamp(9.5px, 1.3vw, 12px);
     font-weight: bold;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .seat-tag {
-    font-size: 9.5px;
+    font-size: clamp(8px, 1vw, 9.5px);
     color: #374151;
     margin-top: 1px;
   }
@@ -173,12 +175,115 @@
     padding: 2px 0;
   }
 
+  /* Sideways / Landscape Phone & Compact Screen Optimization */
+  @media screen and (max-width: 960px) {
+    body {
+      padding: 4px;
+    }
+
+    .toolbar {
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .toolbar button {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .sheet {
+      padding: 6px;
+      border-width: 1.5px;
+    }
+
+    .sheet-header {
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+    }
+
+    .sheet-header h1 {
+      font-size: 15px;
+    }
+
+    .sheet-header .meta {
+      font-size: 11px;
+    }
+
+    .floor-grid {
+      grid-template-columns: 20px minmax(0, 1fr) 26px minmax(0, 1fr) 20px;
+      gap: 4px;
+    }
+
+    .wall-label {
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 2px 0;
+    }
+
+    .walkway-col {
+      font-size: 8.5px;
+      letter-spacing: 0;
+      padding: 8px 0;
+    }
+
+    .side-tables {
+      gap: 4px 3px;
+    }
+
+    .table-box {
+      padding: 2px;
+      border-width: 1px;
+    }
+
+    .seats-top,
+    .seats-bottom {
+      gap: 2px;
+    }
+
+    .seat-slot {
+      min-height: 28px;
+      padding: 1px;
+    }
+
+    .seat-name {
+      font-size: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .table-label {
+      font-size: 10.5px;
+      margin: 2px 0;
+      padding: 1px 0;
+    }
+  }
+
+  /* Portrait phone fallback warning banner */
+  .rotate-hint {
+    display: none;
+  }
+
+  @media screen and (max-width: 560px) and (orientation: portrait) {
+    .rotate-hint {
+      display: block;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      padding: 6px;
+      margin-bottom: 6px;
+    }
+  }
+
   @media print {
     body {
       padding: 0;
     }
 
-    .toolbar {
+    .toolbar,
+    .rotate-hint {
       display: none;
     }
 
@@ -199,6 +304,8 @@
 </style>
 </head>
 <body>
+
+  <div class="rotate-hint">↻ Rotate your phone sideways (landscape) for the best view.</div>
 
   <div class="toolbar">
     <span><strong>Print Ready:</strong> Click Print and choose <strong>Landscape</strong>.</span>
@@ -225,11 +332,6 @@
   </div>
 
 <script>
-  // Define exact sets here:
-  // table: 1 to 18
-  // seat:  1, 2, 3 (top row left-to-right) | 4, 5, 6 (bottom row left-to-right)
-  // name:  person's name (leave "" for blank)
-  // tag:   optional short set/group label (e.g., "Set 1", "VIP", "Host")
   const assignedSets = [
     { table: 1, seat: 1, name: "Houser", tag: "" },
     { table: 1, seat: 2, name: "Houser", tag: "" },
@@ -252,9 +354,6 @@
     { table: 3, seat: 5, name: "Knode", tag: "" },
     { table: 3, seat: 6, name: "Knode", tag: "" },
 
-
-
- 
     { table: 4, seat: 1, name: "Debbie", tag: "" },
     { table: 4, seat: 2, name: "Debbie", tag: "" },
     { table: 4, seat: 3, name: "Debbie", tag: "" },
@@ -262,14 +361,13 @@
     { table: 4, seat: 5, name: "Debbie", tag: "" },
     { table: 4, seat: 6, name: "Debbie", tag: "" },
 
-   { table: 6, seat: 1, name: "Reeder", tag: "" },
-   { table: 6, seat: 2, name: "Reeder", tag: "" },
-   { table: 6, seat: 3, name: "Reeder", tag: "" },
-   { table: 6, seat: 4, name: "Reeder", tag: "" },
-   { table: 6, seat: 5, name: "Reeder", tag: "" },
-   { table: 6, seat: 6, name: "Reeder", tag: "" },
+    { table: 6, seat: 1, name: "Reeder", tag: "" },
+    { table: 6, seat: 2, name: "Reeder", tag: "" },
+    { table: 6, seat: 3, name: "Reeder", tag: "" },
+    { table: 6, seat: 4, name: "Reeder", tag: "" },
+    { table: 6, seat: 5, name: "Reeder", tag: "" },
+    { table: 6, seat: 6, name: "Reeder", tag: "" },
 
-   
     { table: 7, seat: 1, name: "Micheal", tag: "" },
     { table: 7, seat: 2, name: "Micheal", tag: "" },
     { table: 7, seat: 3, name: "Micheal", tag: "" },
@@ -282,7 +380,7 @@
     { table: 8, seat: 3, name: "Darletta", tag: "" },
     { table: 8, seat: 5, name: "Darletta", tag: "" },
     { table: 8, seat: 6, name: "Darletta", tag: "" },
-   
+
     { table: 9, seat: 4, name: "Darletta", tag: "" },
     { table: 9, seat: 1, name: "Nalley", tag: "" },
     { table: 9, seat: 2, name: "Nalley", tag: "" },
@@ -297,7 +395,6 @@
     { table: 10, seat: 5, name: "Rayetta", tag: "" },
     { table: 10, seat: 6, name: "Rayetta", tag: "" },
 
- 
     { table: 11, seat: 1, name: "Dayhoff", tag: "" },
     { table: 11, seat: 2, name: "Dayhoff", tag: "" },
     { table: 11, seat: 3, name: "Dayhoff", tag: "" },
@@ -307,29 +404,28 @@
 
     { table: 12, seat: 6, name: "Bobby", tag: "" },
     { table: 12, seat: 3, name: "Bobby", tag: "" },
-   
+
     { table: 15, seat: 3, name: "Sherri", tag: "" },
     { table: 15, seat: 6, name: "Sherri", tag: "" },
-  
+
     { table: 16, seat: 1, name: "Ladygo", tag: "" },
     { table: 16, seat: 2, name: "Ladygo", tag: "" },
     { table: 16, seat: 4, name: "Ladygo", tag: "" },
     { table: 16, seat: 5, name: "Ladygo", tag: "" },
-   
+
     { table: 17, seat: 1, name: "Jameson", tag: "" },
     { table: 17, seat: 2, name: "Jameson", tag: "" },
     { table: 17, seat: 3, name: "Jameson", tag: "" },
     { table: 17, seat: 4, name: "Jameson", tag: "" },
     { table: 17, seat: 5, name: "Jameson", tag: "" },
     { table: 17, seat: 6, name: "Jameson", tag: "" },
-   
+
     { table: 18, seat: 1, name: "Jameson", tag: "" },
     { table: 18, seat: 2, name: "Jameson", tag: "" },
     { table: 18, seat: 3, name: "Jameson", tag: "" },
     { table: 18, seat: 4, name: "Jameson", tag: "" },
     { table: 18, seat: 5, name: "Jameson", tag: "" },
     { table: 18, seat: 6, name: "Jameson", tag: "" }
-   
   ];
 
   const tableLayout = {
@@ -349,7 +445,7 @@
     const entry = seatLookup[`${tableNum}-${seatNum}`] || { name: "", tag: "" };
     const hasContent = Boolean(entry.name || entry.tag);
     const blankClass = hasContent ? "" : " blank";
-    const nameHtml = entry.name ? `<span class="seat-name">${entry.name}</span>` : "";
+    const nameHtml = entry.name ? `<span class="seat-name" title="${entry.name}">${entry.name}</span>` : "";
     const tagHtml = entry.tag ? `<span class="seat-tag">${entry.tag}</span>` : "";
     return `<div class="seat-slot${blankClass}">${nameHtml}${tagHtml}</div>`;
   }
