@@ -12,38 +12,52 @@
 
   body {
     margin: 0;
-    padding: 12px;
+    padding: 10px;
     background: #ffffff;
     color: #111111;
   }
 
   .toolbar {
     width: 100%;
-    margin: 0 0 10px 0;
-    padding: 8px 12px;
+    margin: 0 0 12px 0;
+    padding: 10px 12px;
     border: 1px solid #cccccc;
     background: #f8f8f8;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
   .toolbar button {
-    padding: 8px 16px;
-    font-size: 14px;
+    padding: 8px 14px;
+    font-size: 13px;
     font-weight: bold;
     background: #111111;
     color: #ffffff;
-    border: none;
+    border: 1px solid #111111;
     cursor: pointer;
-    flex-shrink: 0;
+    border-radius: 4px;
   }
 
-  .sheet {
+  .toolbar button.secondary {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .sheet-section {
     width: 100%;
     border: 2px solid #111111;
     padding: 10px 12px;
+    background: #ffffff;
   }
 
   .sheet-header {
@@ -51,7 +65,7 @@
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     border-bottom: 2px solid #111111;
     padding-bottom: 6px;
     margin-bottom: 10px;
@@ -59,17 +73,18 @@
 
   .sheet-header h1 {
     margin: 0;
-    font-size: 20px;
-    letter-spacing: 1px;
+    font-size: 18px;
+    letter-spacing: 0.5px;
   }
 
   .sheet-header .meta {
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .floor-grid {
+  /* Side layout with wall anchor on the left */
+  .zone-grid {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) 48px minmax(0, 1fr) 36px;
+    grid-template-columns: 32px minmax(0, 1fr);
     gap: 8px;
     align-items: stretch;
   }
@@ -84,37 +99,20 @@
     justify-content: center;
     font-weight: bold;
     font-size: 13px;
-    letter-spacing: 2px;
-    padding: 6px 2px;
-  }
-
-  .wall-label.kitchen {
-    transform: none;
-  }
-
-  .walkway-col {
-    border: 1.5px dashed #4b5563;
-    background: #f9fafb;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 2px;
-    font-size: 11px;
-    font-weight: bold;
+    letter-spacing: 3px;
+    padding: 8px 2px;
     text-align: center;
-    letter-spacing: 1px;
   }
 
   .side-tables {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px 6px;
+    gap: 8px;
   }
 
   .table-box {
     border: 1.5px solid #111111;
-    padding: 3px;
+    padding: 4px;
     min-width: 0;
     break-inside: avoid;
   }
@@ -128,112 +126,93 @@
 
   .seat-slot {
     border: 1px solid #6b7280;
-    min-height: 40px;
-    padding: 2px 2px;
+    min-height: 44px;
+    padding: 3px 2px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    line-height: 1.1;
-    overflow: hidden;
+    line-height: 1.15;
     position: relative;
+    word-break: break-word;
   }
 
   .seat-name {
-    font-size: clamp(9.5px, 1.3vw, 12px);
+    font-size: clamp(11px, 2.6vw, 14px);
     font-weight: bold;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    color: #111111;
   }
 
   .seat-tag {
-    font-size: clamp(8px, 1vw, 9.5px);
+    font-size: clamp(9px, 2vw, 11px);
     color: #374151;
-    margin-top: 1px;
+    margin-top: 2px;
   }
 
   .seat-slot.blank::after {
     content: "";
     position: absolute;
-    left: 4px;
-    right: 4px;
-    bottom: 6px;
+    left: 5px;
+    right: 5px;
+    bottom: 7px;
     border-bottom: 1px dotted #9ca3af;
   }
 
   .table-label {
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
     background: #e5e7eb;
     border-top: 1px solid #111111;
     border-bottom: 1px solid #111111;
-    margin: 3px 0;
-    padding: 2px 0;
+    margin: 4px 0;
+    padding: 3px 0;
   }
 
-  /* Sideways / Landscape Phone & Compact Screen Optimization */
-  @media screen and (max-width: 960px) {
+  /* Horizontal Walkway Divider between Stage Side and Kitchen Side */
+  .walkway-divider {
+    margin: 12px 0;
+    padding: 8px 12px;
+    border: 2px dashed #4b5563;
+    background: #f9fafb;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #374151;
+  }
+
+  /* iPhone & Narrow Screen Optimization */
+  @media screen and (max-width: 600px) {
     body {
-      padding: 4px;
-    }
-
-    .toolbar {
-      padding: 4px 8px;
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
-
-    .toolbar button {
-      padding: 5px 10px;
-      font-size: 12px;
-    }
-
-    .sheet {
       padding: 6px;
-      border-width: 1.5px;
     }
 
-    .sheet-header {
-      margin-bottom: 6px;
-      padding-bottom: 4px;
+    .sheet-section {
+      padding: 8px;
     }
 
     .sheet-header h1 {
       font-size: 15px;
     }
 
-    .sheet-header .meta {
-      font-size: 11px;
-    }
-
-    .floor-grid {
-      grid-template-columns: 20px minmax(0, 1fr) 26px minmax(0, 1fr) 20px;
-      gap: 4px;
+    .zone-grid {
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 5px;
     }
 
     .wall-label {
-      font-size: 10px;
-      letter-spacing: 1px;
-      padding: 2px 0;
-    }
-
-    .walkway-col {
-      font-size: 8.5px;
-      letter-spacing: 0;
-      padding: 8px 0;
+      font-size: 11px;
+      letter-spacing: 2px;
     }
 
     .side-tables {
-      gap: 4px 3px;
+      gap: 5px;
     }
 
     .table-box {
-      padding: 2px;
-      border-width: 1px;
+      padding: 3px;
     }
 
     .seats-top,
@@ -242,58 +221,105 @@
     }
 
     .seat-slot {
-      min-height: 28px;
-      padding: 1px;
+      min-height: 36px;
+      padding: 2px 1px;
     }
 
     .seat-name {
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: -0.2px;
     }
 
     .table-label {
+      font-size: 11px;
+      margin: 3px 0;
+      padding: 2px 0;
+    }
+
+    .walkway-divider {
+      margin: 10px 0;
+      padding: 6px;
+      font-size: 11px;
+    }
+  }
+
+  /* Print Styles: 2-Page Split (Default) vs 1-Page Combined */
+  @media print {
+    body {
+      padding: 0;
+      margin: 0;
+    }
+
+    .toolbar {
+      display: none !important;
+    }
+
+    .sheet-section {
+      border: 2px solid #111111;
+      padding: 10px 12px;
+      height: 100%;
+    }
+
+    .seat-name {
+      font-size: 14px;
+    }
+
+    .seat-slot {
+      min-height: 54px;
+    }
+
+    .table-label {
+      font-size: 14px;
+      padding: 4px 0;
+    }
+
+    /* Default 2-page mode: Stage Side on Page 1, Kitchen Side on Page 2 */
+    body:not(.single-page-print) #stage-section {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    body:not(.single-page-print) .walkway-divider {
+      display: none;
+    }
+
+    /* Optional 1-page combined print mode */
+    body.single-page-print .sheet-section {
+      padding: 6px 8px;
+    }
+
+    body.single-page-print .sheet-header {
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+    }
+
+    body.single-page-print .sheet-header h1 {
+      font-size: 14px;
+    }
+
+    body.single-page-print .side-tables {
+      gap: 4px;
+    }
+
+    body.single-page-print .seat-slot {
+      min-height: 25px;
+      padding: 1px;
+    }
+
+    body.single-page-print .seat-name {
+      font-size: 10.5px;
+    }
+
+    body.single-page-print .table-label {
       font-size: 10.5px;
       margin: 2px 0;
       padding: 1px 0;
     }
-  }
 
-  /* Portrait phone fallback warning banner */
-  .rotate-hint {
-    display: none;
-  }
-
-  @media screen and (max-width: 560px) and (orientation: portrait) {
-    .rotate-hint {
-      display: block;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      font-size: 12px;
-      font-weight: bold;
-      text-align: center;
-      padding: 6px;
-      margin-bottom: 6px;
-    }
-  }
-
-  @media print {
-    body {
-      padding: 0;
-    }
-
-    .toolbar,
-    .rotate-hint {
-      display: none;
-    }
-
-    .sheet {
-      border: 1.5px solid #111111;
-      padding: 6px 8px;
-    }
-
-    .seat-slot {
-      height: 38px;
+    body.single-page-print .walkway-divider {
+      margin: 5px 0;
+      padding: 3px;
+      font-size: 10px;
     }
 
     @page {
@@ -305,29 +331,40 @@
 </head>
 <body>
 
-  <div class="rotate-hint">↻ Rotate your phone sideways (landscape) for the best view.</div>
-
   <div class="toolbar">
-    <span><strong>Print Ready:</strong> Click Print and choose <strong>Landscape</strong>.</span>
-    <button type="button" onclick="window.print()">Print Sheet</button>
+    <span><strong>Split at Walkway:</strong> Full-width tables for phone viewing &amp; crisp printing.</span>
+    <div class="toolbar-actions">
+      <button type="button" onclick="printTwoPages()">Print 2 Pages (1 Per Side)</button>
+      <button type="button" class="secondary" onclick="printOnePage()">Print 1 Combined Page</button>
+    </div>
   </div>
 
-  <div class="sheet">
+  <!-- SECTION 1: STAGE SIDE (TABLES 1–9) -->
+  <div class="sheet-section" id="stage-section">
     <div class="sheet-header">
-      <h1>BINGO — DESIGNATED SEATS</h1>
-      <div class="meta">Date: ______________________ &nbsp;&nbsp; Event: ______________________</div>
+      <h1>BINGO SEATS — STAGE SIDE (TABLES 1–9)</h1>
+      <div class="meta">Date: ___________________ &nbsp;&nbsp; Event: ___________________</div>
     </div>
 
-    <div class="floor-grid">
-      <div class="wall-label">STAGE</div>
+    <div class="zone-grid">
+      <div class="wall-label">STAGE WALL</div>
       <div class="side-tables" id="left-tables"></div>
-      <div class="walkway-col">
-        <span>↑</span>
-        <span>WALK<br>WAY</span>
-        <span>↓</span>
-      </div>
+    </div>
+  </div>
+
+  <!-- CENTER WALKWAY -->
+  <div class="walkway-divider">← &nbsp; CENTER WALKWAY &nbsp; →</div>
+
+  <!-- SECTION 2: KITCHEN SIDE (TABLES 10–18) -->
+  <div class="sheet-section" id="kitchen-section">
+    <div class="sheet-header">
+      <h1>BINGO SEATS — KITCHEN SIDE (TABLES 10–18)</h1>
+      <div class="meta">Date: ___________________ &nbsp;&nbsp; Event: ___________________</div>
+    </div>
+
+    <div class="zone-grid">
+      <div class="wall-label">KITCHEN WALL</div>
       <div class="side-tables" id="right-tables"></div>
-      <div class="wall-label kitchen">KITCHEN</div>
     </div>
   </div>
 
@@ -374,6 +411,7 @@
     { table: 7, seat: 4, name: "Micheal", tag: "" },
     { table: 7, seat: 5, name: "Micheal", tag: "" },
     { table: 7, seat: 6, name: "Micheal", tag: "" },
+
     { table: 8, seat: 1, name: "Micheal", tag: "" },
     { table: 8, seat: 4, name: "Micheal", tag: "" },
     { table: 8, seat: 2, name: "Darletta", tag: "" },
@@ -445,7 +483,7 @@
     const entry = seatLookup[`${tableNum}-${seatNum}`] || { name: "", tag: "" };
     const hasContent = Boolean(entry.name || entry.tag);
     const blankClass = hasContent ? "" : " blank";
-    const nameHtml = entry.name ? `<span class="seat-name" title="${entry.name}">${entry.name}</span>` : "";
+    const nameHtml = entry.name ? `<span class="seat-name">${entry.name}</span>` : "";
     const tagHtml = entry.tag ? `<span class="seat-tag">${entry.tag}</span>` : "";
     return `<div class="seat-slot${blankClass}">${nameHtml}${tagHtml}</div>`;
   }
@@ -466,6 +504,16 @@
         </div>
       </div>
     `;
+  }
+
+  function printTwoPages() {
+    document.body.classList.remove("single-page-print");
+    window.print();
+  }
+
+  function printOnePage() {
+    document.body.classList.add("single-page-print");
+    window.print();
   }
 
   document.getElementById("left-tables").innerHTML =
